@@ -4,38 +4,71 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UGC Tracker — Brand Deals, Payments & Usage Rights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#fff7fb;--card:#fff;--ink:#2b2135;--muted:#8a7d94;--pink:#e75480;--pink2:#f7a8c4;--line:#f3dbe6;--good:#1d9e75;--warn:#e08a00;--bad:#d64545}
+  :root{--bg:#fff6f9;--card:rgba(255,255,255,.92);--ink:#38263a;--muted:#977f96;--pink:#e75480;--pink2:#f7a8c4;--lav:#9b5de5;--line:#f6d7e4;--good:#1d9e75;--warn:#e08a00;--bad:#d64545;
+    --shadow:0 18px 40px rgba(231,84,128,.14),0 4px 14px rgba(155,93,229,.10),inset 0 1px 0 #fff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:linear-gradient(135deg,#e75480,#9b5de5);color:#fff;padding:28px 20px}
-  header h1{font-size:28px} header p{opacity:.92;margin-top:6px}
-  nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-  nav button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px}
-  nav button.active{background:var(--pink);color:#fff;border-color:var(--pink)}
-  main{max-width:1000px;margin:0 auto;padding:20px}
-  section{display:none} section.active{display:block}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .stat b{font-size:26px;display:block}.stat span{color:var(--muted);font-size:13px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-  .card h3{font-size:16px}.card p{color:var(--muted);font-size:13px;margin-top:3px}
-  .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:#fdeef4;color:var(--pink);font-weight:600}
+  body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(600px 400px at 8% -5%,#ffd9e8 0,transparent 60%),
+      radial-gradient(700px 500px at 105% 10%,#e7dcff 0,transparent 55%),
+      radial-gradient(500px 420px at 50% 115%,#ffe9d6 0,transparent 60%),
+      linear-gradient(180deg,#fff6f9,#fdf3ff 55%,#fff8f1)}
+  header{position:relative;overflow:hidden;text-align:center;padding:52px 20px 44px;color:#5b2a4a}
+  header:before,header:after{content:"🌸 🌷 🌸";position:absolute;font-size:30px;letter-spacing:14px;opacity:.55}
+  header:before{top:16px;left:22px;transform:rotate(-8deg)}
+  header:after{bottom:14px;right:22px;transform:rotate(8deg)}
+  header h1{font-family:"Playfair Display",serif;font-size:clamp(38px,7vw,62px);letter-spacing:.5px;
+    background:linear-gradient(92deg,#d6336c,#9b5de5 60%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{margin-top:10px;color:#8a5f7d;font-size:clamp(14px,2.4vw,18px)}
+  .badge{display:inline-block;margin-top:16px;background:#fff;border:1px solid var(--line);color:var(--pink);
+    padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+  nav{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;padding:14px 16px;position:sticky;top:0;z-index:5;
+    background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav button{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);transition:.25s;box-shadow:0 4px 14px rgba(231,84,128,.08)}
+  nav button:hover{transform:translateY(-2px);border-color:var(--pink2)}
+  nav button.active{background:linear-gradient(135deg,#e75480,#9b5de5);color:#fff;border-color:transparent;
+    box-shadow:0 10px 24px rgba(231,84,128,.35)}
+  main{max-width:1020px;margin:0 auto;padding:26px 18px 10px}
+  section{display:none} section.active{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:22px}
+  .stat{position:relative;overflow:hidden;background:var(--card);border:1px solid #fff;border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .stat:before{content:"✿";position:absolute;right:14px;top:8px;font-size:30px;color:#f9c6da}
+  .stat b{font-family:"Playfair Display",serif;font-size:32px;display:block;color:#c2255c}
+  .stat span{color:var(--muted);font-size:13px}
+  .card{background:var(--card);border:1px solid #fff;border-radius:22px;padding:18px 20px;margin-bottom:14px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;box-shadow:var(--shadow);transition:.25s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 24px 48px rgba(231,84,128,.20),0 6px 18px rgba(155,93,229,.12)}
+  .card h3{font-size:16px}.card p{color:var(--muted);font-size:13px;margin-top:4px}
+  .tag{font-size:12px;padding:5px 12px;border-radius:999px;background:#fdeef4;color:var(--pink);font-weight:600}
   .tag.warn{background:#fff3e0;color:var(--warn)} .tag.bad{background:#fdecec;color:var(--bad)} .tag.good{background:#e6f6f0;color:var(--good)}
-  button.act{background:var(--pink);color:#fff;border:none;padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px}
-  button.ghost{background:#fff;color:var(--pink);border:1px solid var(--pink2);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}
-  form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  form h3{grid-column:1/-1} input,select,textarea{padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;width:100%}
-  h2{margin:8px 0 14px;font-size:20px}.empty{color:var(--muted);padding:14px}
-  .tpl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-  .tpl p{white-space:pre-wrap;color:#55465f;font-size:14px;margin:8px 0}
-  footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
+  button.act{background:linear-gradient(135deg,#e75480,#9b5de5);color:#fff;border:none;padding:11px 20px;border-radius:14px;
+    cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;box-shadow:0 10px 22px rgba(231,84,128,.32);transition:.25s}
+  button.act:hover{transform:translateY(-2px)}
+  button.ghost{background:#fff;color:var(--pink);border:1px solid var(--pink2);padding:8px 14px;border-radius:12px;
+    cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;transition:.25s}
+  button.ghost:hover{background:#fdeef4}
+  form{background:var(--card);border:1px solid #fff;border-radius:24px;padding:20px;margin-bottom:20px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;box-shadow:var(--shadow)}
+  form h3{grid-column:1/-1;font-family:"Playfair Display",serif;font-size:20px;color:#c2255c}
+  input,select,textarea{padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:14px;width:100%;background:#fff;outline:none;transition:.2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(231,84,128,.14)}
+  h2{font-family:"Playfair Display",serif;margin:10px 0 16px;font-size:26px;color:#5b2a4a}
+  .empty{color:var(--muted);padding:16px;text-align:center}
+  .tpl{background:var(--card);border:1px solid #fff;border-radius:22px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .tpl p{white-space:pre-wrap;color:#6b4d66;font-size:14px;margin:9px 0 13px;line-height:1.65}
+  footer{text-align:center;color:var(--muted);padding:30px 16px 38px;font-size:13px}
 </style>
 </head>
 <body>
 <header>
-  <h1>🎥 UGC Tracker</h1>
+  <h1>🌸 UGC Tracker 🌷</h1>
   <p>Never lose a brand follow-up, a payment, or usage-rights money again.</p>
+  <span class="badge">✿ Made for UGC creators in India ✿</span>
 </header>
 <nav id="tabs">
   <button data-s="today" class="active">Today</button>
