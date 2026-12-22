@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGC Tracker — Brand Deals, Payments & Usage Rights</title>
+<style>
+  :root{--bg:#fff7fb;--card:#fff;--ink:#2b2135;--muted:#8a7d94;--pink:#e75480;--pink2:#f7a8c4;--line:#f3dbe6;--good:#1d9e75;--warn:#e08a00;--bad:#d64545}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(135deg,#e75480,#9b5de5);color:#fff;padding:28px 20px}
+  header h1{font-size:28px} header p{opacity:.92;margin-top:6px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+  nav button.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+  main{max-width:1000px;margin:0 auto;padding:20px}
+  section{display:none} section.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .stat b{font-size:26px;display:block}.stat span{color:var(--muted);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .card h3{font-size:16px}.card p{color:var(--muted);font-size:13px;margin-top:3px}
+  .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:#fdeef4;color:var(--pink);font-weight:600}
+  .tag.warn{background:#fff3e0;color:var(--warn)} .tag.bad{background:#fdecec;color:var(--bad)} .tag.good{background:#e6f6f0;color:var(--good)}
+  button.act{background:var(--pink);color:#fff;border:none;padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px}
+  button.ghost{background:#fff;color:var(--pink);border:1px solid var(--pink2);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  form h3{grid-column:1/-1} input,select,textarea{padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;width:100%}
+  h2{margin:8px 0 14px;font-size:20px}.empty{color:var(--muted);padding:14px}
+  .tpl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  .tpl p{white-space:pre-wrap;color:#55465f;font-size:14px;margin:8px 0}
+  footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎥 UGC Tracker</h1>
+  <p>Never lose a brand follow-up, a payment, or usage-rights money again.</p>
+</header>
+<nav id="tabs">
+  <button data-s="today" class="active">Today</button>
+  <button data-s="pitches">Brand Pitches</button>
+  <button data-s="deals">Deals</button>
+  <button data-s="usage">Usage Rights</button>
+  <button data-s="payments">Payments</button>
+  <button data-s="portfolio">Portfolio</button>
+  <button data-s="templates">Templates</button>
+</nav>
+<main>
+  <section id="today" class="active">
+    <div class="grid" id="stats"></div>
+    <h2>Needs your attention</h2>
+    <div id="todayList"></div>
+  </section>
+
+  <section id="pitches">
+    <form id="pitchForm">
+      <h3>Add a brand pitch</h3>
+      <input name="brand" placeholder="Brand name" required>
+      <input name="contact" placeholder="Contact (Insta handle / email)">
+      <input name="rate" type="number" placeholder="Rate quoted ₹">
+      <input name="date" type="date" required>
+      <button class="act" type="submit">Add pitch</button>
+    </form>
+    <h2>Your pitches</h2><div id="pitchList"></div>
+  </section>
+
+  <section id="deals">
+    <form id="dealForm">
+      <h3>Add a confirmed deal</h3>
+      <input name="brand" placeholder="Brand name" required>
+      <input name="videos" type="number" placeholder="No. of videos" value="1">
+      <input name="amount" type="number" placeholder="Total amount ₹" required>
+      <input name="delivery" type="date" title="Delivery date">
+      <input name="usageDays" type="number" placeholder="Usage days (e.g. 30)" value="30">
+      <input name="usageStart" type="date" title="Usage start date">
+      <button class="act" type="submit">Add deal</button>
+    </form>
+    <h2>Your deals</h2><div id="dealList"></div>
+  </section>
+
+  <section id="usage"><h2>Usage rights</h2><div id="usageList"></div></section>
+  <section id="payments"><h2>Payments</h2><div id="payList"></div></section>
+
+  <section id="portfolio">
+    <form id="profileForm">
+      <h3>Your portfolio</h3>
+      <input name="name" placeholder="Your name">
+      <input name="niche" placeholder="Niche (beauty / food / tech)">
+      <input name="rate" placeholder="Starting rate (e.g. ₹3,000/video)">
+      <input name="insta" placeholder="Instagram handle">
+      <button class="act" type="submit">Save portfolio</button>
+    </form>
+    <div class="card" id="portfolioCard"></div>
+  </section>
+
+  <section id="templates"><h2>Ready message templates</h2><div id="tplList"></div></section>
+</main>
+<footer>UGC Tracker MVP · Your data is saved in this browser · ₹799/month founding price</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const today=new Date(); today.setHours(0,0,0,0);
+const daysBetween=d=>Math.round((new Date(d)-today)/86400000);
+const fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+let db=JSON.parse(localStorage.getItem('ugcTracker')||'null');
+if(!db){ const iso=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+  db={pitches:[{brand:'GlowKart Skincare',contact:'@glowkart',rate:5000,date:iso(-4),stage:'Pitched'}],
+      deals:[{brand:'HairOil Co',videos:3,amount:9000,delivery:iso(-10),usageDays:30,usageStart:iso(-24),status:'Delivered',paid:false}],
+      profile:{name:'Your Name',niche:'Beauty UGC',rate:'₹3,000/video',insta:'@yourhandle'}};
+  save(); }
+function save(){localStorage.setItem('ugcTracker',JSON.stringify(db))}
+function usageEnd(d){const e=new Date(d.usageStart);e.setDate(e.getDate()+Number(d.usageDays));return e.toISOString().slice(0,10)}
+
+$('#tabs').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;
+  $$('#tabs button').forEach(b=>b.classList.toggle('active',b===e.target));
+  $$('main section').forEach(s=>s.classList.toggle('active',s.id===e.target.dataset.s));});
+
+function render(){
+  const followUps=db.pitches.filter(p=>p.stage==='Pitched'&&daysBetween(p.date)<=-3);
+  const pending=db.deals.filter(d=>!d.paid);
+  const expiring=db.deals.filter(d=>{const n=daysBetween(usageEnd(d));return n>=0&&n<=7});
+  const earned=db.deals.filter(d=>d.paid).reduce((a,d)=>a+ +d.amount,0);
+  $('#stats').innerHTML=`
+    <div class="stat"><b>${followUps.length}</b><span>Follow-ups due</span></div>
+    <div class="stat"><b>${fmt(pending.reduce((a,d)=>a+ +d.amount,0))}</b><span>Payment pending</span></div>
+    <div class="stat"><b>${expiring.length}</b><span>Usage expiring in 7 days</span></div>
+    <div class="stat"><b>${fmt(earned)}</b><span>Earned (paid deals)</span></div>`;
+  const items=[
+    ...followUps.map(p=>({t:`Follow up: ${p.brand}`,p:`Pitched ${-daysBetween(p.date)} days ago · ${p.contact||''}`,tag:'Follow-up',cls:'warn'})),
+    ...pending.map(d=>({t:`Payment pending: ${d.brand}`,p:`${fmt(d.amount)} · ${d.videos} video(s) · ${d.status}`,tag:'Unpaid',cls:'bad'})),
+    ...expiring.map(d=>({t:`Usage expiring: ${d.brand}`,p:`Ends ${usageEnd(d)} · charge renewal now`,tag:'Usage',cls:'warn'}))];
+  $('#todayList').innerHTML=items.length?items.map(i=>`<div class="card"><div><h3>${i.t}</h3><p>${i.p}</p></div><span class="tag ${i.cls}">${i.tag}</span></div>`).join(''):'<p class="empty">All clear today 🎉</p>';
+
+  $('#pitchList').innerHTML=db.pitches.length?db.pitches.map((p,i)=>`<div class="card"><div><h3>${p.brand}</h3><p>${p.contact||''} · ${fmt(p.rate)} · pitched ${p.date}</p></div><div><span class="tag">${p.stage}</span> <button class="ghost" onclick="nextStage(${i})">Next stage →</button> <button class="ghost" onclick="delPitch(${i})">Delete</button></div></div>`).join(''):'<p class="empty">No pitches yet. Add your first brand above.</p>';
+
+  $('#dealList').innerHTML=db.deals.length?db.deals.map((d,i)=>`<div class="card"><div><h3>${d.brand}</h3><p>${d.videos} video(s) · ${fmt(d.amount)} · delivery ${d.delivery||'-'} · usage ends ${usageEnd(d)}</p></div><div><span class="tag ${d.paid?'good':''}">${d.paid?'Paid':d.status}</span> ${d.paid?'':`<button class="ghost" onclick="markPaid(${i})">Mark paid</button>`} <button class="ghost" onclick="delDeal(${i})">Delete</button></div></div>`).join(''):'<p class="empty">No deals yet.</p>';
+
+  $('#usageList').innerHTML=db.deals.length?db.deals.map(d=>{const n=daysBetween(usageEnd(d));
+    return `<div class="card"><div><h3>${d.brand}</h3><p>${d.usageDays}-day usage · ends ${usageEnd(d)}</p></div><span class="tag ${n<0?'bad':n<=7?'warn':'good'}">${n<0?'Expired '+(-n)+'d ago — charge again':n+' days left'}</span></div>`}).join(''):'<p class="empty">No usage periods yet.</p>';
+
+  $('#payList').innerHTML=db.deals.length?db.deals.map((d,i)=>`<div class="card"><div><h3>${d.brand}</h3><p>${fmt(d.amount)} · ${d.paid?'paid':'pending'}</p></div>${d.paid?'<span class="tag good">Paid</span>':`<button class="act" onclick="markPaid(${i})">Mark paid</button>`}</div>`).join(''):'<p class="empty">No payments yet.</p>';
+
+  const pr=db.profile;
+  $('#portfolioCard').innerHTML=`<div><h3>${pr.name}</h3><p>${pr.niche} · Starting at ${pr.rate} · ${pr.insta}</p><p>Share this page link in your Instagram bio and brand pitches.</p></div><span class="tag">Portfolio</span>`;
+}
+const stages=['Pitched','Replied','Negotiating','Deal Confirmed','Lost'];
+window.nextStage=i=>{const p=db.pitches[i];p.stage=stages[Math.min(stages.indexOf(p.stage)+1,stages.length-1)];save();render()};
+window.delPitch=i=>{db.pitches.splice(i,1);save();render()};
+window.delDeal=i=>{db.deals.splice(i,1);save();render()};
+window.markPaid=i=>{db.deals[i].paid=true;db.deals[i].status='Paid';save();render()};
+
+$('#pitchForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  db.pitches.unshift({brand:f.get('brand'),contact:f.get('contact'),rate:f.get('rate'),date:f.get('date'),stage:'Pitched'});save();render();e.target.reset()});
+$('#dealForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  db.deals.unshift({brand:f.get('brand'),videos:f.get('videos'),amount:f.get('amount'),delivery:f.get('delivery'),usageDays:f.get('usageDays')||30,usageStart:f.get('usageStart')||new Date().toISOString().slice(0,10),status:'Confirmed',paid:false});save();render();e.target.reset()});
+$('#profileForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  db.profile={name:f.get('name'),niche:f.get('niche'),rate:f.get('rate'),insta:f.get('insta')};save();render()});
+
+const templates=[
+ ['First pitch',"Hi [Brand] team, I'm a UGC creator in the [niche] space. I create short product videos brands use in ads and on Instagram. I loved your [product] and have 2–3 video ideas for it. Can I share my portfolio and rates?"],
+ ['Follow-up after 3 days',"Hi [Name], just floating this up. I have a slot this week to shoot UGC for [Brand]. Shall I share sample videos and my rate card?"],
+ ['Usage-rights renewal',"Hi [Name], the 30-day usage period for my video ends on [date]. Renewal for the next 30 days is ₹[amount]. Shall I send the invoice so the ad can continue without a break?"],
+ ['Payment reminder (polite)',"Hi [Name], hope you're well. Sharing a gentle reminder for invoice of ₹[amount] for the videos delivered on [date]. Please let me know the expected payment date. Thank you!"],
+ ['Payment reminder (firm)',"Hi [Name], this payment of ₹[amount] is now [X] days overdue. Please process it this week or share a confirmed date, so I can plan my schedule accordingly."]];
+$('#tplList').innerHTML=templates.map((t,i)=>`<div class="tpl"><h3>${t[0]}</h3><p>${t[1]}</p><button class="ghost" onclick="navigator.clipboard.writeText(templates[${i}][1]);this.textContent='Copied ✓'">Copy template</button></div>`).join('');
+render();
+</script>
+</body>
+</html>
