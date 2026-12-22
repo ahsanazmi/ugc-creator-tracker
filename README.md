@@ -20,3 +20,16 @@ Open `index.html` in a browser, or serve the folder with any static server.
 
 ## Deploy
 Static site — deploy the folder on Vercel with no build command and output directory `.`.
+
+## Tech stack
+- React 18 + TypeScript
+- Vite build tool
+- Framer Motion for animations
+- Lucide icons
+
+## Develop
+```bash
+npm install
+npm run dev
+npm run build
+```
